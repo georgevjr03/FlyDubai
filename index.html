@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil — IT Portfolio | flydubai Masar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B4E;
+    --deep: #071929;
+    --sky: #1A8FE3;
+    --gold: #E8A430;
+    --white: #FFFFFF;
+    --off-white: #F7F9FC;
+    --muted: #8292A6;
+    --light-border: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(7,25,41,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--light-border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--white); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--sky); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s; letter-spacing: 0.04em; }
+  nav ul a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--sky); color: var(--white);
+    padding: 9px 22px; border-radius: 6px; font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #1278c4; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,143,227,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(232,164,48,0.07) 0%, transparent 50%),
+      linear-gradient(160deg, #071929 0%, #0D2B4E 60%, #071929 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: 
+      linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,143,227,0.15);
+    border: 1px solid rgba(26,143,227,0.3);
+    color: var(--sky); font-size: 0.8rem; font-weight: 600;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 28px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .hero-badge::before { content: '✈'; font-size: 0.85rem; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05; font-weight: 900;
+    margin-bottom: 24px;
+  }
+  h1 .name-sub { color: var(--sky); display: block; }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--muted); line-height: 1.7;
+    margin-bottom: 40px; max-width: 520px;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sky); color: var(--white);
+    padding: 14px 32px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #1278c4; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.25); color: var(--white);
+    padding: 14px 32px; border-radius: 8px; font-weight: 500;
+    text-decoration: none; font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--sky); background: rgba(26,143,227,0.08); }
+
+  .hero-plane {
+    position: absolute; right: 60px; top: 50%;
+    transform: translateY(-50%);
+    width: 420px; opacity: 0.08;
+    font-size: 22rem; line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--light-border);
+    padding: 40px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--sky); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 100px 60px; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 700; color: var(--sky);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 560px; line-height: 1.7; margin-bottom: 60px; }
+
+  /* WHY FLYDUBAI */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--light-border);
+    border-radius: 16px; padding: 36px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-card:hover { border-color: rgba(26,143,227,0.4); transform: translateY(-4px); }
+  .why-icon { font-size: 2rem; margin-bottom: 16px; }
+  .why-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .why-card p { color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(to bottom, var(--sky), transparent);
+  }
+  .tl-item { position: relative; margin-bottom: 48px; }
+  .tl-dot {
+    position: absolute; left: -38px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--sky); border: 2px solid var(--deep);
+    box-shadow: 0 0 10px rgba(26,143,227,0.5);
+  }
+  .tl-dates { font-size: 0.8rem; color: var(--sky); font-weight: 600; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .tl-company { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .tl-role { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+  .tl-points { list-style: none; }
+  .tl-points li { color: rgba(255,255,255,0.75); font-size: 0.9rem; line-height: 1.6;
+    padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .tl-points li::before { content: '—'; position: absolute; left: 0; color: var(--sky); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-group {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--light-border);
+    border-radius: 14px; padding: 28px;
+  }
+  .skill-group h4 { font-size: 0.9rem; font-weight: 700; color: var(--sky); margin-bottom: 16px; letter-spacing: 0.04em; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(26,143,227,0.1);
+    border: 1px solid rgba(26,143,227,0.2);
+    color: rgba(255,255,255,0.85); font-size: 0.8rem;
+    padding: 5px 12px; border-radius: 100px;
+  }
+
+  /* PROGRAMS */
+  .programs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .prog-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--light-border);
+    border-radius: 12px; padding: 24px 28px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .prog-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+  .prog-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .prog-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .proj-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--light-border);
+    border-radius: 14px; padding: 28px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .proj-card:hover { border-color: rgba(26,143,227,0.4); transform: translateY(-3px); }
+  .proj-tech { font-size: 0.75rem; color: var(--sky); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  .proj-name { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .proj-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+  /* FLYDUBAI FIT */
+  .fit-section { background: rgba(26,143,227,0.06); border-top: 1px solid rgba(26,143,227,0.15); border-bottom: 1px solid rgba(26,143,227,0.15); }
+  .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .fit-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; line-height: 1.5; font-weight: 700;
+    color: var(--white);
+  }
+  .fit-quote em { color: var(--sky); font-style: normal; }
+  .fit-points { list-style: none; }
+  .fit-points li {
+    padding: 16px 0; border-bottom: 1px solid var(--light-border);
+    display: flex; align-items: flex-start; gap: 14px;
+    color: rgba(255,255,255,0.85); font-size: 0.95rem; line-height: 1.6;
+  }
+  .fit-points li:last-child { border-bottom: none; }
+  .fit-bullet { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+  /* CONTACT */
+  .contact-box {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--light-border);
+    border-radius: 20px; padding: 60px; text-align: center; max-width: 700px; margin: 0 auto;
+  }
+  .contact-box h3 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 16px; }
+  .contact-box p { color: var(--muted); margin-bottom: 36px; line-height: 1.7; }
+  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--light-border);
+    border-radius: 8px; padding: 12px 24px;
+    color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--sky); background: rgba(26,143,227,0.08); }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 60px; border-top: 1px solid var(--light-border);
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .footer-note { color: var(--sky); font-weight: 600; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.7s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-plane { display: none; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); padding: 32px 24px; }
+    section { padding: 60px 24px; }
+    .why-grid, .skills-grid, .projects-grid, .programs-grid, .fit-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>G</span>eorge Kaimoottil</a>
+  <ul>
+    <li><a href="#why">Why flydubai</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:georgevjr03@gmail.com" class="nav-cta">Get In Touch</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-plane">✈</div>
+  <div class="hero-content">
+    <div class="hero-badge">Applying for Masar IT Internship · flydubai</div>
+    <h1>George<br><span class="name-sub">Kaimoottil</span></h1>
+    <p class="hero-sub">
+      <strong>Software Developer & IT Engineer</strong> — Dubai-based, globally trained,<br>
+      ready to contribute to flydubai's technology operations from day one.
+    </p>
+    <div class="hero-btns">
+      <a href="#why" class="btn-primary">↓ See My Fit</a>
+      <a href="mailto:georgevjr03@gmail.com" class="btn-outline">✉ Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Internships & Roles</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Countries Worked Across</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Global Programs Selected</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">AWS</div>
+    <div class="stat-label">Cloud Certified</div>
+  </div>
+</div>
+
+<!-- WHY FLYDUBAI -->
+<section id="why">
+  <div class="section-tag">The Match</div>
+  <h2 class="section-title">Why I'm the Right Fit<br>for flydubai's IT Team</h2>
+  <p class="section-desc">flydubai is more than an airline — it's a UAE-born technology story. Here's how my background maps directly onto what the Masar IT internship needs.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🖥️</div>
+      <h3>Real IT Operations Experience</h3>
+      <p>At Emdad HR, I provide IT technical support in an SLA-driven environment — troubleshooting systems, managing documentation, and ensuring operational continuity. Exactly the mindset flydubai's IT department needs.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📊</div>
+      <h3>Structured, Documentation-First Mindset</h3>
+      <p>Across every role, I've maintained technical documentation, built trackers, and communicated clearly with both technical and non-technical stakeholders — aligned with the Masar internship's core responsibilities.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌐</div>
+      <h3>US Startup Culture & Global Agility</h3>
+      <p>At Maura (MIT-affiliated, USA), I worked in a high-accountability US tech culture — fast iterations, infrastructure ownership, and rigorous deployment practices. I bring that work ethic to everything I do.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h3>Cross-Functional Team Player</h3>
+      <p>Five international organisations across four countries means I've learned to collaborate across culture, time zone, and function — a critical skill in flydubai's diverse, fast-paced IT environment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: rgba(0,0,0,0.15);">
+  <div class="section-tag">Career Journey</div>
+  <h2 class="section-title">Work Experience</h2>
+  <p class="section-desc">From BLE-connected Android apps in Berlin to IT infrastructure support in Riyadh — a journey built on technical delivery and cross-cultural collaboration.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-dates">OCT 2025 – PRESENT</div>
+      <div class="tl-company">Emdad Human Resources Company</div>
+      <div class="tl-role">IT Technical Support · Riyadh, Saudi Arabia</div>
+      <ul class="tl-points">
+        <li>Provide IT support and hardware/software troubleshooting in a structured SLA environment</li>
+        <li>Maintain technical documentation and incident records; collaborate across teams</li>
+        <li>Support software solutions aligned with business operations and internal systems</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-dates">MAY 2025 – PRESENT</div>
+      <div class="tl-company">Reach Group (REACH Digital)</div>
+      <div class="tl-role">Member of Technical Staff · Dubai, UAE</div>
+      <ul class="tl-points">
+        <li>Build and maintain web and mobile applications for diverse clients</li>
+        <li>Contribute across frontend and backend systems with focus on reliability</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-dates">JUN 2024 – APR 2025</div>
+      <div class="tl-company">Maura <span style="color:var(--muted); font-weight: 400; font-size:0.85rem">(MIT-Affiliated Startup)</span></div>
+      <div class="tl-role">Software & AI Systems Engineer · USA (Remote)</div>
+      <ul class="tl-points">
+        <li>Managed backend and frontend infrastructure; monitored system performance and uptime</li>
+        <li>Produced structured technical documentation and deployment performance reports</li>
+        <li>Optimized machine learning models; worked within US startup culture and engineering rigor</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-dates">AUG 2023 – JUN 2024</div>
+      <div class="tl-company">Chamberly AB</div>
+      <div class="tl-role">Software Engineer Intern · Stockholm, Sweden (Remote)</div>
+      <ul class="tl-points">
+        <li>Built iOS app with cross-functional teams; integrated Firebase and ARKit</li>
+        <li>Implemented ML pose-net models; documented sprint progress across Agile cycles</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-dates">JAN 2023 – JUN 2023</div>
+      <div class="tl-company">Linumiz</div>
+      <div class="tl-role">Android Developer Intern · Berlin, Germany (Remote)</div>
+      <ul class="tl-points">
+        <li>Developed BLE-connected Android features; built voice-first Alexa NLP experience</li>
+        <li>Designed JSON data schemas; improved system reliability through optimized BLE workflows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Technical Profile</div>
+  <h2 class="section-title">Skills & Tools</h2>
+  <p class="section-desc">A practical, evolving skill set built through real-world delivery — not just coursework.</p>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>Languages & Frameworks</h4>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">JavaScript</span>
+        <span class="tag">Swift</span><span class="tag">Kotlin</span>
+        <span class="tag">Flutter</span><span class="tag">React.js</span>
+        <span class="tag">MERN Stack</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Cloud & Infrastructure</h4>
+      <div class="skill-tags">
+        <span class="tag">AWS (CCP)</span><span class="tag">Azure DevOps</span>
+        <span class="tag">Firebase</span><span class="tag">Linux</span>
+        <span class="tag">Git</span><span class="tag">MVC Architecture</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Productivity & IT Tools</h4>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Office 365</span><span class="tag">Agile/Jira</span>
+        <span class="tag">WordPress</span><span class="tag">Power Platform</span>
+        <span class="tag">Technical Documentation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>AI & Data</h4>
+      <div class="skill-tags">
+        <span class="tag">Machine Learning</span><span class="tag">Computer Vision</span>
+        <span class="tag">Pose-net</span><span class="tag">SLAM</span>
+        <span class="tag">ARKit</span><span class="tag">Generative AI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Robotics & Simulation</h4>
+      <div class="skill-tags">
+        <span class="tag">ROS</span><span class="tag">Gazebo</span>
+        <span class="tag">LiDAR</span><span class="tag">Sensor Fusion</span>
+        <span class="tag">RViz</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Soft Skills</h4>
+      <div class="skill-tags">
+        <span class="tag">Cross-functional Collaboration</span>
+        <span class="tag">Technical Writing</span>
+        <span class="tag">Stakeholder Communication</span>
+        <span class="tag">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECT PROGRAMS -->
+<section style="background: rgba(0,0,0,0.15);">
+  <div class="section-tag">Global Recognition</div>
+  <h2 class="section-title">Programs & Certifications</h2>
+  <p class="section-desc">Competitive programs that shaped my thinking on technology, leadership, and global strategy.</p>
+  <div class="programs-grid">
+    <div class="prog-card">
+      <div class="prog-icon">🎓</div>
+      <div>
+        <div class="prog-name">McKinsey Forward Program</div>
+        <div class="prog-desc">Selective global program teaching structured problem-solving, leadership, and business strategy. Applied analytical frameworks to real-world organizational challenges.</div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🧠</div>
+      <div>
+        <div class="prog-name">Oxford ML Summer School</div>
+        <div class="prog-desc">Intensive school covering ML fundamentals through advanced Generative AI. Built deep understanding of AI systems and their operational business implications.</div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">🌍</div>
+      <div>
+        <div class="prog-name">Harvard HPAIR</div>
+        <div class="prog-desc">Harvard Project for Asian & International Relations — engaged with global leaders, developed cross-cultural communication skills and an international professional network.</div>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-icon">☁️</div>
+      <div>
+        <div class="prog-name">AWS Certified Cloud Practitioner</div>
+        <div class="prog-desc">Certified since Feb 2024. Deep understanding of AWS cloud infrastructure, services, and architecture principles. Currently pursuing AWS Cloud Solutions Architect.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title">Key Projects</h2>
+  <p class="section-desc">Real builds — from ML-powered attendance systems to robotics simulations and full-stack applications.</p>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-tech">Python · Firebase · ML</div>
+      <div class="proj-name">Face Recognition Attendance System</div>
+      <div class="proj-desc">Live attendance marking using computer vision (cvzone, face_recognition) with Firebase data storage. Built an interactive UI for real-time updates.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tech">SwiftUI · MapKit</div>
+      <div class="proj-name">Uber Clone — iOS</div>
+      <div class="proj-desc">Full-featured iOS ride-sharing clone with route generation, pricing models, and customized local search completer — matching the real app's UI precision.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tech">ROS · Gazebo · LiDAR</div>
+      <div class="proj-name">SLAM Simulation in Gazebo</div>
+      <div class="proj-desc">Deployed SLAM algorithm in a ROS/RViz physics simulation environment using a LiDAR camera, with sensor fusion techniques via Gazebo plugins.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tech">Custom ML Model · iOS</div>
+      <div class="proj-name">Fruit Detection App</div>
+      <div class="proj-desc">Designed a custom ML model detecting fruit quality parameters (blemishes, texture, grade, shape). Built the full UI to client specifications.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tech">React.js · MongoDB</div>
+      <div class="proj-name">Interactive Chat Web App</div>
+      <div class="proj-desc">Built a real-time chat application using the MERN stack with user profiles, React libraries, and a seamless, responsive chat interface.</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-tech">Android · BLE · NLP</div>
+      <div class="proj-name">BLE Device App (Linumiz)</div>
+      <div class="proj-desc">Android app with BLE read/write operations, Alexa voice-to-text NLP skill, and scalable JSON schema for device communication protocols.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT FOR FLYDUBAI -->
+<section id="flydubai" class="fit-section">
+  <div class="fit-grid">
+    <div>
+      <div class="section-tag">The Vision Alignment</div>
+      <h2 class="section-title" style="margin-bottom: 24px;">Built for<br>flydubai's World</h2>
+      <p class="fit-quote">
+        "I grew up watching flydubai build something remarkable from this city — an airline that turned regional ambition into <em>operational excellence</em>. I want to be part of that story."
+      </p>
+    </div>
+    <ul class="fit-points">
+      <li><span class="fit-bullet">◆</span>Dubai resident with deep personal investment in the UAE aviation ecosystem and flydubai's regional growth story.</li>
+      <li><span class="fit-bullet">◆</span>IT operations experience in SLA-driven environments directly mirrors flydubai's mission-critical tech requirements.</li>
+      <li><span class="fit-bullet">◆</span>Rotational readiness — my multi-company, multi-function background makes me comfortable switching between project management, business analysis, and data engineering.</li>
+      <li><span class="fit-bullet">◆</span>Final-year presentation mindset — I've presented technical findings to stakeholders at every stage of my career. The Masar closing presentation is something I'm genuinely excited to deliver.</li>
+      <li><span class="fit-bullet">◆</span>UAE Golden Visa eligibility recognition — reflecting my commitment to contributing meaningfully to this country's future.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <h3>Let's Connect</h3>
+    <p>I'm available for the flydubai Masar Internship starting 15 May 2026. Feel free to reach out directly — I'd love to discuss how I can contribute to flydubai's IT team.</p>
+    <div class="contact-links">
+      <a href="mailto:georgevjr03@gmail.com" class="contact-link">✉ georgevjr03@gmail.com</a>
+      <a href="tel:+971509382514" class="contact-link">📞 +971 50 9382514</a>
+      <a href="https://github.com/georgevjr03" target="_blank" class="contact-link">⌨ github.com/georgevjr03</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>George Kaimoottil · Dubai, UAE · 2026</div>
+  <div class="footer-note">Applying: Masar Internship — IT · flydubai</div>
+</footer>
+
+</body>
+</html>
